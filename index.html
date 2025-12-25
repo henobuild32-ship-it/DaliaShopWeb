@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dalia Shop - Élégance, Style & Expérience Moderne</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #c9a96e;
+            --facebook: #1877F2;
+            --accent: #2c2c2c;
+            --light: #f9f9f9;
+            --text: #333333;
+            --gray: #888888;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo span {
+            color: var(--secondary);
+            font-weight: 300;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .facebook-header {
+            background: var(--facebook);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.2);
+        }
+
+        .facebook-header:hover {
+            background: #166FE5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(24, 119, 242, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(30,30,30,0.9) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            z-index: -1;
+            filter: brightness(0.7);
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            animation: fadeUp 1s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+            font-weight: 400;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 1s ease 0.6s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 1.3rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px solid var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(201, 169, 110, 0.2);
+        }
+
+        .facebook-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--facebook);
+            color: white;
+            padding: 1.3rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px solid var(--facebook);
+            font-size: 1.1rem;
+        }
+
+        .facebook-hero:hover {
+            background-color: transparent;
+            color: var(--facebook);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(24, 119, 242, 0.2);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 10rem 5%;
+            background-color: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--primary);
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 3rem auto 0;
+            line-height: 1.8;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img-container {
+            height: 380px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 2.5rem;
+            z-index: 1;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 3rem;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .price-hidden {
+            background-color: rgba(201, 169, 110, 0.08);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--secondary);
+            margin-top: 1.5rem;
+        }
+
+        .price-hidden p {
+            color: #8a6d3b;
+            margin-bottom: 1.8rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            line-height: 1.6;
+        }
+
+        .price-hidden i {
+            color: var(--secondary);
+            margin-top: 4px;
+            font-size: 1.2rem;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background-color: #25D366;
+            color: white;
+            padding: 1.2rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.05rem;
+            width: 100%;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn i {
+            font-size: 1.3rem;
+        }
+
+        /* Facebook Promo Section */
+        .facebook-promo {
+            background: linear-gradient(135deg, var(--facebook) 0%, #166FE5 100%);
+            color: white;
+            padding: 8rem 5%;
+            text-align: center;
+            margin: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facebook-promo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .facebook-promo-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .facebook-promo h2 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .facebook-promo h2 i {
+            margin-right: 20px;
+            font-size: 3rem;
+        }
+
+        .facebook-promo p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            line-height: 1.8;
+        }
+
+        .facebook-promo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: white;
+            color: var(--facebook);
+            padding: 1.5rem 4rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .facebook-promo-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .facebook-promo-btn i {
+            font-size: 1.8rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 10rem 5%;
+            background-color: white;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .category-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 4rem 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-card:hover {
+            background: var(--primary);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:hover .category-icon,
+        .category-card:hover .category-title,
+        .category-card:hover .category-count {
+            color: white;
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .category-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .category-count {
+            color: var(--gray);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+        }
+
+        /* Fixed Buttons */
+        .fixed-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .whatsapp-fixed-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-fixed-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.15);
+        }
+
+        .facebook-fixed-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            background-color: var(--facebook);
+            color: white;
+            border-radius: 50%;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+            transition: var(--transition);
+        }
+
+        .facebook-fixed-btn:hover {
+            background-color: #166FE5;
+            transform: scale(1.15);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 6rem 5% 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 5rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column p {
+            opacity: 0.8;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(8px);
+        }
+
+        .social-footer {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-footer a:hover {
+            background: var(--secondary);
+            transform: translateY(-8px);
+        }
+
+        .social-footer .facebook-social {
+            background: rgba(24, 119, 242, 0.2);
+        }
+
+        .social-footer .facebook-social:hover {
+            background: var(--facebook);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .facebook-promo h2 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                z-index: 999;
+                gap: 3rem;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            .facebook-header {
+                display: none;
+            }
+            
+            .hero {
+                margin-top: 0;
+                min-height: 90vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .products, .categories {
+                padding: 6rem 5%;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .product-img-container {
+                height: 320px;
+            }
+            
+            .facebook-promo {
+                padding: 5rem 5%;
+                margin: 4rem 0;
+            }
+            
+            .facebook-promo h2 {
+                font-size: 2.2rem;
+            }
+            
+            .facebook-promo-btn {
+                padding: 1.2rem 3rem;
+                font-size: 1.1rem;
+            }
+            
+            .fixed-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-fixed-btn, .facebook-fixed-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .cta-button, .facebook-hero {
+                padding: 1.1rem 2.5rem;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .product-info {
+                padding: 2rem;
+            }
+            
+            .facebook-promo h2 {
+                font-size: 1.8rem;
+            }
+            
+            .facebook-promo p {
+                font-size: 1.1rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                DALIA <span>SHOP</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#products">Articles</a></li>
+                    <li><a href="#categories">Catégories</a></li>
+                    <li><a href="#facebook">Facebook</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://www.facebook.com/share/1BxDUYjBcC/?mibextid=wwXIfr" class="facebook-header" target="_blank">
+                        <i class="fab fa-facebook-f"></i> Notre Page
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ÉLÉGANCE & STYLE<br><span>EXPÉRIENCE MODERNE</span></h1>
+            <p>Découvrez une collection exclusive d'articles de mode haut de gamme, conçus pour ceux qui apprécient le raffinement et la qualité. Contactez-nous directement pour des conseils personnalisés.</p>
+            
+            <div class="hero-buttons">
+                <a href="#products" class="cta-button">
+                    <i class="fas fa-gem"></i> Découvrir la Collection
+                </a>
+                <a href="https://www.facebook.com/share/1BxDUYjBcC/?mibextid=wwXIfr" class="facebook-hero" target="_blank">
+                    <i class="fab fa-facebook-f"></i> Voir sur Facebook
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Articles Exclusifs</h2>
+                <p>Des pièces uniques sélectionnées avec soin pour votre élégance au quotidien. Tous nos articles sont disponibles en consultation directe.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Article 1 - Chaussures de Luxe -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <div class="product-badge">Nouveau</div>
+                        <img src="src/images/logo7.jpeg" alt="Chaussures de luxe" class="product-img">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"></h3>
+                        <p class="product-description">Chaussures en cuir véritable, fabrication artisanale, design contemporain. Idéales pour les occasions spéciales ou un style quotidien raffiné. Confort exceptionnel et finitions impeccables.</p>
+                        
+                        <div class="price-hidden">
+                            <p><i class="fas fa-info-circle"></i> Pour connaître le prix, la disponibilité, les tailles ou obtenir plus de précisions sur cet article, veuillez nous contacter directement via WhatsApp.</p>
+                            <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20suis%20intéressé(e)%20par%20vos%20chaussures%20de%20luxe%20élégantes.%20Pouvez-vous%20me%20donner%20plus%20d'informations%20?" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contacter pour cet article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 2 - Veste Haut de Gamme -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <div class="product-badge">Populaire</div>
+                        <img src="src/images/logo6.jpeg" alt="Veste haut de gamme" class="product-img">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Soulier Elégant Meilleure Qualité</h3>
+                        <p class="product-description">Soulier en cuir premium, design élégant, finitions impeccables. Parfaits pour compléter une tenue élégante en toutes saisons. Qualité exceptionnelle et confort optimal.</p>
+                        
+                        <div class="price-hidden">
+                            <p><i class="fas fa-info-circle"></i> Pour connaître le prix, la disponibilité, les tailles ou obtenir plus de précisions sur cet article, veuillez nous contacter directement via WhatsApp.</p>
+                            <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20suis%20intéressé(e)%20par%20vos%20souliers%20élégants.%20Pouvez-vous%20me%20donner%20plus%20d'informations%20?" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contacter pour cet article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 3 - Complet Élégant -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <div class="product-badge">Exclusif</div>
+                        <img src="src/images/logo5.jpeg" alt="Complet élégant" class="product-img">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Complet Sur Mesure</h3>
+                        <p class="product-description">Costume deux-pièces en tissu premium, coupe moderne, confection sur mesure. Pour une présence remarquée en réunion ou événement. Élégance et professionnalisme.</p>
+                        
+                        <div class="price-hidden">
+                            <p><i class="fas fa-info-circle"></i> Pour connaître le prix, la disponibilité, les tailles ou obtenir plus de précisions sur cet article, veuillez nous contacter directement via WhatsApp.</p>
+                            <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20suis%20intéressé(e)%20par%20vos%20complets%20sur%20mesure.%20Pouvez-vous%20me%20donner%20plus%20d'informations%20?" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contacter pour cet article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 4 - Chemise Élégante -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <div class="product-badge">Nouveau</div>
+                        <img src="src/images/logo4.jpeg" alt="Chemise élégante" class="product-img">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Chaussure haute Qualité</h3>
+                        <p class="product-description">Chaussure en cuir premium, design élégant, finitions impeccables. Parfaite pour compléter une tenue élégante en toutes saisons. Qualité exceptionnelle et confort optimal.</p>
+                        
+                        <div class="price-hidden">
+                            <p><i class="fas fa-info-circle"></i> Pour connaître le prix, la disponibilité, les tailles ou obtenir plus de précisions sur cet article, veuillez nous contacter directement via WhatsApp.</p>
+                            <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20suis%20intéressé(e)%20par%20vos%20chemises%20premium.%20Pouvez-vous%20me%20donner%20plus%20d'informations%20?" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contacter pour cet article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 5 - Accessoires -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <div class="product-badge">Populaire</div>
+                        <img src="src/images/logo2.jpeg" alt="Accessoires de mode" class="product-img">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Accessoires Élégants</h3>
+                        <p class="product-description">Collection d'accessoires raffinés pour compléter votre tenue. Ceintures, montres et autres accessoires de qualité supérieure. Détails qui font la différence.</p>
+                        
+                        <div class="price-hidden">
+                            <p><i class="fas fa-info-circle"></i> Pour connaître le prix, la disponibilité ou obtenir plus de précisions sur cet article, veuillez nous contacter directement via WhatsApp.</p>
+                            <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20suis%20intéressé(e)%20par%20vos%20accessoires%20élégants.%20Pouvez-vous%20me%20donner%20plus%20d'informations%20?" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contacter pour cet article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 6 - Sac à Main -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <div class="product-badge">Exclusif</div>
+                        <img src="src/images/logo3.jpeg" alt="Sac à main élégant" class="product-img">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Soulier Haute de Gamme</h3>
+                        <p class="product-description">Soulier en cuir premium, design moderne et fonctionnel. Parfait pour accompagner vos tenues élégantes. Qualité artisanale et durabilité.</p>
+                        
+                        <div class="price-hidden">
+                            <p><i class="fas fa-info-circle"></i> Pour connaître le prix, la disponibilité ou obtenir plus de précisions sur cet article, veuillez nous contacter directement via WhatsApp.</p>
+                            <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20suis%20intéressé(e)%20par%20vos%20souliers%20haute%20de%20gamme.%20Pouvez-vous%20me%20donner%20plus%20d'informations%20?" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Contacter pour cet article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facebook Promo Section -->
+    <section class="facebook-promo" id="facebook">
+        <div class="facebook-promo-content">
+            <h2><i class="fab fa-facebook"></i> Découvrez Plus sur Facebook</h2>
+            <p>Suivez notre page Facebook pour découvrir nos nouvelles collections, promotions exclusives et conseils de style. Interagissez avec notre communauté et soyez les premiers informés de nos arrivages.</p>
+            <a href="https://www.facebook.com/share/1BxDUYjBcC/?mibextid=wwXIfr" class="facebook-promo-btn" target="_blank">
+                <i class="fab fa-facebook-f"></i> Visiter Notre Page Facebook
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Catégories</h2>
+                <p>Explorez notre gamme complète d'articles élégants pour toutes les occasions</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-shoe-prints category-icon"></i>
+                    <h3 class="category-title">Chaussures</h3>
+                    <div class="category-count">+20 modèles</div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-user-tie category-icon"></i>
+                    <h3 class="category-title">Complets / Costumes</h3>
+                    <div class="category-count">+15 modèles</div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-vest category-icon"></i>
+                    <h3 class="category-title">Vestes Haut de Gamme</h3>
+                    <div class="category-count">+12 modèles</div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-tshirt category-icon"></i>
+                    <h3 class="category-title">Chemises</h3>
+                    <div class="category-count">+25 modèles</div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-gem category-icon"></i>
+                    <h3 class="category-title">Accessoires</h3>
+                    <div class="category-count">+30 modèles</div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-shopping-bag category-icon"></i>
+                    <h3 class="category-title">Sacs & Portefeuilles</h3>
+                    <div class="category-count">+18 modèles</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>Comment Nous Contacter</h2>
+            <p>Pour toute question concernant nos produits, disponibilités ou informations complémentaires, n'hésitez pas à nous contacter directement.</p>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20produits." class="whatsapp-btn" target="_blank" style="width: auto; padding: 1.3rem 3rem;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp: +243 975 822 413
+                </a>
+                <a href="https://www.facebook.com/share/1BxDUYjBcC/?mibextid=wwXIfr" class="facebook-hero" target="_blank" style="width: auto;">
+                    <i class="fab fa-facebook-f"></i> Message sur Facebook
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DALIA SHOP</h3>
+                    <p>Élégance, Style & Expérience Moderne. Nous offrons des articles de mode haut de gamme avec un service client exceptionnel. Contactez-nous pour des conseils personnalisés.</p>
+                    <div class="social-footer">
+                        <a href="https://www.facebook.com/share/1BxDUYjBcC/?mibextid=wwXIfr" class="facebook-social" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#products"><i class="fas fa-chevron-right"></i> Articles</a></li>
+                        <li><a href="#categories"><i class="fas fa-chevron-right"></i> Catégories</a></li>
+                        <li><a href="#facebook"><i class="fas fa-chevron-right"></i> Facebook</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact & Support</h3>
+                    <p>Pour toute question ou information sur nos articles, contactez-nous directement via WhatsApp ou visitez notre page Facebook.</p>
+                    <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20produits." class="whatsapp-btn" target="_blank" style="width: auto; margin-top: 1.5rem;">
+                        <i class="fab fa-whatsapp"></i> Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Dalia Shop. Tous droits réservés.<br>
+                Élégance, Style & Expérience Moderne - Conçu pour offrir une expérience utilisateur premium.<br>
+                <small>WhatsApp: +243 975 822 413 | Facebook: Dalia Shop</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Buttons -->
+    <div class="fixed-buttons">
+        <a href="https://wa.me/243975822413?text=Bonjour%20Dalia%20Shop,%20je%20souhaite%20obtenir%20des%20informations%20sur%20vos%20produits." class="whatsapp-fixed-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1BxDUYjBcC/?mibextid=wwXIfr" class="facebook-fixed-btn" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.product-card, .category-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Parallax effect on hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.05)';
+                header.style.backdropFilter = 'blur(15px)';
+            }
+        });
+    </script>
+</body>
+</html> 
